@@ -19,18 +19,18 @@ There are a few ways to use ScoreTrace.
 
 Running it Local
 It can be launched on a laptop with direct connection to the AllSport 5000.
-1. Launch the ScoreTrace_Local.exe file
-2. select the sport you want (currently only implemented Football and Basketball but will be adding more in the future)
+1. Launch the ScoreTraceUI.exe file
+2. select the sport you want
 3. select the COM port for the scoreboard (see "Selecting COM Port" below for help on this)
-4. Click "Launch ScoreTrace". You may get a network access popup since it now hosts ScoreTrace via WebAPI. Simply allow this and you should see a notice in the window stating it has started.
+4. Click "Launch Locally". You may get a network access popup since it now hosts ScoreTrace via WebAPI. Simply allow this and you should see a notice in the window stating it has started.
 5. Check the status of ScoreTrace by using http://localhost:5000 or add a path to the end of this link for more details (see paths below)
 
 Running it Remotely
 Please see the txt file called "Raspberry Pi Setup.txt" for steps on how to build your own raspberry pi device for ScoreTrace.
 It can also be hosted on a Raspberry Pi devices such as a Raspberry Pi Zero for minimal footprint. Steps below assume you already have a Pi setup with ScoreTrace
 1. plug the Pi in to the AllSport via a serial data cable and power it on
-2. open ScoreTrace_RemotePi.exe on any windows laptop connected to the same network as the pi
-3. using the IP address of the Pi and the password you set for it, select the sport you want and click "Launch ScoreTrace"
+2. open ScoreTraceUI.exe on any windows laptop connected to the same network as the pi
+3. using the IP address of the Pi, username, and the password you set for it, select the sport you want and click "Launch on Pi"
 4. Check the status of ScoreTrace by typing http://0.0.0.0:5000 into your browser and replace the 0s with your Pi's IP address (see paths below for more detailed options)
 5. It is very important that after conclusion of the event, you power down the Pi correctly before cutting power to it. This is all handled by the "Shutdown Pi" button on the Launcher. Failure to do so can lead to corruption of the Pi's SD card. If this happens, its not the end of the world. The SD card will simply need to be reflashed and ScoreTrace reinstalled.
 
