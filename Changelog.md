@@ -1,12 +1,14 @@
-🛠 Changlog for version 2.0.0
+🛠 **Changlog for version 2.1.0**
 
-- This is a major UI overhaul by merging the ScoreTrace_RemotePi and ScoreTrace_Local into a unified UI system
+- gave the UI a face lift, modernizing it and branding it a bit better rather than the generic look it was before. this does not change any functionality from the 2.0.0 version
+- Raspberry Pi Setup Change: removed a dependancy on a folder placement for the connector. previously Connector.py needed to be in a folder called Connector despite having no reason to be separated. This requirement has now been changed. Connector.py now needs to be placed directly in the same folder as the ScoreTrace.py. After Connector.py is moved, connection to PressRow will be fixed
+- fixed an issue with the config files not loading correctly. this should now be fixed.
+- PiConfig.json has been renamed to Config.json as it is a configuration file for the entire UI rather than just the Pi portion. To avoid needing to re-type in all of the configuration data (IP address, username, etc) to create the new Config.json, you can simply rename your current "PiConfig.json" to "Config.json" and all settings should load properly when starting the app.
 
-- This update also adds the ability to pair the ScoreTrace data with PressRow Apps to automate the clock and playclock within their stats program.
 
-- This update changes how the raspberry pi portion works and makes it much cleaner to build. With that being said, any raspberry pis being used for scoretrace will need to be re-worked slightly. If possible, reflashing the os for a clean build is recommended but not necessary. Please follow the raspberry pi instructions included in this release to get this new version working again.
 
-- this change is mainly due to folder structure, making it much cleaner and easier to setup but unforunately will require reinstalling the files in the correct folder locations as shown in the raspberry pi instructions
+**Updates starting with 2.0 and beyond changes how the raspberry pi portion works and makes it much cleaner to build. With that being said, any raspberry pis being used for scoretrace verison 1.5.1 or older will need to be re-worked slightly. If possible, reflashing the os for a clean build is recommended but not necessary. Please follow the raspberry pi instructions included in this release to get this new version working again.**
+- this change is mainly due to folder structure, making it much cleaner and easier to setup but unfortunately will require reinstalling the files in the correct folder locations as shown in the raspberry pi instructions
 
 --------------------------
 
