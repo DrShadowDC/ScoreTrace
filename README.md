@@ -1,6 +1,6 @@
 ====================
 
-# ScoreTrace
+ScoreTrace
 
 ====================
 
@@ -26,7 +26,7 @@ It can be launched on a laptop with direct connection to the AllSport 5000.
 5. Check the status of ScoreTrace by using http://localhost:5000 or add a path to the end of this link for more details (see paths below)
 
 Running it Remotely
-Please see the txt file called "Raspberry Pi Setup.txt" for steps on how to build your own raspberry pi device for ScoreTrace.
+Please see the txt file called "Raspberry_Pi_Setup.txt" for steps on how to build your own raspberry pi device for ScoreTrace.
 It can also be hosted on a Raspberry Pi devices such as a Raspberry Pi Zero for minimal footprint. Steps below assume you already have a Pi setup with ScoreTrace
 1. plug the Pi in to the AllSport via a serial data cable and power it on
 2. open ScoreTraceUI.exe on any windows laptop connected to the same network as the pi
@@ -41,7 +41,7 @@ Many of the fields may start blank. This is due to the way the AllSport sends it
 
 🚀 Setting up Scorebug software
 
-Most testing has been done with vMix using titles designed in GT Title designer but has also worked with NewBlue. Simply add a JSON data source and use the IP address or localhost link as the URL with "/ScoreTrace" appended to the end. examples of this would look like "http://0.0.0.0:5000/ScoreTrace" or "http://localhost:5000/ScoreTrace". For decimal point accuracy, set the refresh rate on the data source to every 100ms instead of the default 1000ms. Once the data populates, assign each data point to the value it represents in your scorebug.
+Most testing has been done with vMix using titles designed in GT Title designer but has also worked with NewBlue. Simply add a JSON data source and use the IP address or localhost link as the URL with "/scoretrace" appended to the end. examples of this would look like "http://0.0.0.0:5000/scoretrace" or "http://localhost:5000/scoretrace". For decimal point accuracy, set the refresh rate on the data source to every 100ms instead of the default 1000ms. Once the data populates, assign each data point to the value it represents in your scorebug.
 
 --------------------------
 
@@ -66,7 +66,7 @@ More paths may be added in the future for more functionality.
 🛠 Troubleshooting
 
 - If the data does not read properly, make sure you have a cord that is capable of passing serial data using an RS-232 serial cord with FTDI chipset. This is not a printer cable and example cord that has been tested can be found at https://www.amazon.com/dp/B08ZK78LHC?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1. Using a cord that is a non-RS232 or non-FTDI cable may result in dropped packets, no data, or unstable COM ports.
-- If ScoreTrace is confirmed working on one device but data is not being read on a remote device, ensure they are connected to the same network, this is especially important when using RemotePi.exe as it will tell you no Pi found if not on the same network.
+- If ScoreTrace is confirmed working on one device but data is not being read on a remote device, ensure they are connected to the same network, this is especially important when using a raspberry pi as it will tell you no Pi found if not on the same network.
 - If the Daktronics Scoreboard is disrupted for any reason and the connection to ScoreTrace breaks (particularly using it remotely on a Raspberry Pi. A simple restart of the Pi can correct the issue. This has only happened once during testing and has not been replicated so troubleshooting is limited at this point, though it was able to be corrected within 60 seconds or so.
 
 --------------------------
