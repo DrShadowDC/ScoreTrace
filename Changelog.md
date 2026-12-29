@@ -1,14 +1,32 @@
-🛠 **Changlog for version 2.1.0**
+🛠 **Changelog for version 2.5.0** (changes since 2.1.0)
 
-- gave the UI a face lift, modernizing it and branding it a bit better rather than the generic look it was before. this does not change any functionality from the 2.0.0 version
-- Raspberry Pi Setup Change: removed a dependancy on a folder placement for the connector. previously Connector.py needed to be in a folder called Connector despite having no reason to be separated. This requirement has now been changed. Connector.py now needs to be placed directly in the same folder as the ScoreTrace.py. After Connector.py is moved, connection to PressRow will be fixed
-- fixed an issue with the config files not loading correctly. this should now be fixed.
-- PiConfig.json has been renamed to Config.json as it is a configuration file for the entire UI rather than just the Pi portion. To avoid needing to re-type in all of the configuration data (IP address, username, etc) to create the new Config.json, you can simply rename your current "PiConfig.json" to "Config.json" and all settings should load properly when starting the app.
+**Raspberry Pi**
+- The Pi now needs only one file, ScoreTrace.py, which includes a built-in installer (`python3 ScoreTrace.py install`, add `--display` for the e-Paper screen). It replaces app.py, parser.py, connector.py, pair.py and the other separate Pi files.
+- Only one copy of ScoreTrace can run on a Pi at a time, which prevents corrupted data.
+- Fixed the Pi showing sample data even with a serial adapter connected.
+- The Pi now sends the basketball shot clock to PressRow.
+
+**PressRow**
+- Each sport now has its own saved pairing. PressRow support is enabled for football and basketball.
+- Pairing is checked when ScoreTrace is launched, and a wrong site or unsupported sport now shows a message.
+- Added an **Unpair from PressRow** button, for example when PressRow has removed the device.
+- Clock starts and stops are now pushed right away instead of waiting for the next update.
+- The play clock now starts and stops independently of the game clock.
+
+**Scoreboard data**
+- Fixed the game clock no longer being sent to PressRow in the last minute (ss.t format).
+- Football and basketball now provide both `Period` (number) and `PeriodText` (such as 2nd). **If your scorebug showed basketball's Period as text, switch it to PeriodText.**
+
+**Launcher**
+- Added status messages for each step of launching on the Pi.
+- Fixed Cancel on the exit prompt closing the app.
+- Made the shutdown dialogs more stable.
+- The connector log now has a size limit and records fewer repeat messages.
+
+**Upgrading:** update the launcher and the Pi's ScoreTrace.py together. Copy the new file to the Pi, run the install command and reboot. See the included Raspberry Pi setup instructions.
 
 
-
-**Updates starting with 2.0 and beyond changes how the raspberry pi portion works and makes it much cleaner to build. With that being said, any raspberry pis being used for scoretrace verison 1.5.1 or older will need to be re-worked slightly. If possible, reflashing the os for a clean build is recommended but not necessary. Please follow the raspberry pi instructions included in this release to get this new version working again.**
-- this change is mainly due to folder structure, making it much cleaner and easier to setup but unfortunately will require reinstalling the files in the correct folder locations as shown in the raspberry pi instructions
+**Updates starting with 2.5.0 and beyond changes how the raspberry pi portion works and makes it much cleaner to build. You are free to completely remove the old ScoreTrace files before upgrading/installing the new version or you may leave them as there is no harm in having them there. If all files are removed, a new pairing code will be needed for PressRow**
 
 --------------------------
 
